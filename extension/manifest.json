@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Performance HUD",
+  "description": "Toggle a live overlay with frame rate, page load times, resource counts, transfer sizes and long tasks. No tracking.",
+  "version": "1.0.0",
+  "permissions": ["activeTab", "scripting"],
+  "icons": {"16":"16.png","32":"32.png","48":"48.png","64":"64.png","128":"128.png"},
+  "action": {"default_title":"Performance HUD · On / Off"},
+  "background": {"service_worker":"worker.js"},
+  "commands": {"_execute_action":{"suggested_key":{"default":"Alt+Shift+H"}}}
+}

@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Performance HUD · Lab</title>
+<style>
+body{margin:0;padding:7vw;font:16px "Segoe UI",sans-serif;color:#131834;background:linear-gradient(120deg,#f9faff,#e0e5ff);min-height:100vh;box-sizing:border-box}
+strong{font-size:14px;letter-spacing:3px;color:#5843cb}h1{font-size:clamp(36px,6vw,80px);letter-spacing:-.05em;line-height:1.04;margin:7vh 0 3vh}
+p{color:#555c80;max-width:45vw;font-size:19px}button{background:#5745cf;color:white;padding:13px 22px;border:none;border-radius:12px;font:600 16px "Segoe UI";cursor:pointer}
+aside{display:flex;gap:12px;margin:6vh 0;height:90px;align-items:center}
+i{border-radius:16px;background:linear-gradient(#8d79ff,#5235cd);width:18px;animation:pulse 1.5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scaleY(.28)}}
+</style>
+<strong>PERFORMANCE LAB</strong><h1>See every<br>slow frame.</h1>
+<p>Watch the frame rate and long tasks while the animation runs.</p>
+<aside></aside><button>Run a 180 ms task</button>
+<script>
+for(let n=0;n<16;n++){
+ const bar=document.createElement('i');
+ bar.style.height=20+Math.abs(Math.sin(n*.47))*76+'px';
+ bar.style.animationDelay=-n*.12+'s';
+ document.querySelector('aside').append(bar);
+}
+document.querySelector('button').onclick=()=>{
+ const end=performance.now()+180;
+ while(performance.now()<end){}
+};
+</script>
+<script src="../extension/hud.js"></script>
